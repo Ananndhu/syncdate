@@ -44,6 +44,12 @@ jobs:
         continue-on-error: true
         run: flutter analyze --no-pub
 
+      - name: Patch QR scanner namespace
+        run: |
+          QR_DIR="$HOME/.pub-cache/hosted/pub.dev/qr_code_scanner-1.0.1/android"
+          sed -i '/^android[[:space:]]*{/a\    namespace "net.tkyaji.qr_code_scanner"' "$QR_DIR/build.gradle"
+          cat "$QR_DIR/build.gradle"
+
       - name: Build release APK
         run: flutter build apk --release
         env:
