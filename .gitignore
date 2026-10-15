@@ -1,11 +1,52 @@
+# Dart/Flutter
 .dart_tool/
 .packages
 build/
 .flutter-plugins
 .flutter-plugins-dependencies
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
 .env
 .env.*
 !.env.example
+
+# Android
 android/local.properties
+android/key.properties
 *.jks
 *.keystore
+android/app/build/
+android/.gradle/
+
+# iOS
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/Generated.xcconfig
+ios/Flutter/app.flx
+ios/Flutter/app.zip
+ios/Flutter/flutter_export_environment.sh
+*.xcworkspace
+!default.xcworkspace
+xcuserdata/
+
+# Coverage
+coverage/
+
+# Supabase local (if using)
+.supabase/
+
+# Logs
+*.log
+
+# Temp
+*.tmp
+*.temp

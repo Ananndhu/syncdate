@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -27,6 +28,7 @@ class _CreateRoomScreenState extends ConsumerState<CreateRoomScreen>
   VideoMetadata? _selectedVideo;
   bool _isLoading = false;
   String? _error;
+  String? _roomCode; // Store the generated room code
 
   @override
   void initState() {
@@ -80,6 +82,11 @@ class _CreateRoomScreenState extends ConsumerState<CreateRoomScreen>
         movieSize: _selectedVideo!.size,
       );
 
+      // Store the room code for sharing
+      setState(() {
+        _roomCode = room.roomCode;
+      });
+
       if (mounted) {
         Navigator.of(context).pushReplacement(
           PageRouteBuilder(
@@ -109,6 +116,19 @@ class _CreateRoomScreenState extends ConsumerState<CreateRoomScreen>
       'Join my SyncDate movie room!\nRoom Code: $roomCode\n\nDownload SyncDate to watch together: [app link]',
       subject: 'SyncDate Movie Room Invitation',
     );
+  }
+
+  void _copyRoomCode() {
+    if (_roomCode != null) {
+      Clipboard.setData(ClipboardData(text: _roomCode!)).then((_) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Room code copied to clipboard!'),
+            backgroundColor: Theme.of(context).colorScheme.primary,
+          ),
+        );
+      });
+    }
   }
 
   @override
@@ -364,6 +384,7 @@ class _CreateRoomScreenState extends ConsumerState<CreateRoomScreen>
 
   Widget _buildRoomCodePreview() {
     final theme = Theme.of(context);
+    final roomCode = _roomCode ?? 'SYNC-${DateTime.now().millisecondsSinceEpoch.toString().substring(8)}';
 
     return GlassCard(
       isAccent: true,
@@ -402,7 +423,7 @@ class _CreateRoomScreenState extends ConsumerState<CreateRoomScreen>
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                  'SYNC-${DateTime.now().millisecondsSinceEpoch.toString().substring(8)}',
+                  roomCode,
                   style: GoogleFonts.spaceGrotesk(
                     fontSize: 28,
                     fontWeight: FontWeight.w800,
@@ -428,9 +449,7 @@ class _CreateRoomScreenState extends ConsumerState<CreateRoomScreen>
                 child: CinematicSecondaryButton(
                   text: 'Copy Code',
                   icon: Icons.copy_rounded,
-                  onPressed: () {
-                    // TODO: Copy to clipboard
-                  },
+                  onPressed: _copyRoomCode,
                 ),
               ),
               const SizedBox(width: 12),
@@ -438,9 +457,7 @@ class _CreateRoomScreenState extends ConsumerState<CreateRoomScreen>
                 child: CinematicButton(
                   text: 'Share',
                   icon: Icons.share_rounded,
-                  onPressed: () {
-                    _shareRoomCode('SYNC-${DateTime.now().millisecondsSinceEpoch.toString().substring(8)}');
-                  },
+                  onPressed: () => _shareRoomCode(roomCode),
                 ),
               ),
             ],

@@ -38,6 +38,10 @@ class _WatchRoomScreenState extends ConsumerState<WatchRoomScreen>
   Duration _duration = Duration.zero;
   bool _isPlaying = false;
 
+  // For sync handling
+  int _lastSyncedPosition = 0;
+  DateTime _lastServerUpdate = DateTime.now();
+
   @override
   void initState() {
     super.initState();
@@ -52,6 +56,7 @@ class _WatchRoomScreenState extends ConsumerState<WatchRoomScreen>
     _initPlayer();
     _fadeController.forward();
     _startHeartbeat();
+    _subscribeToPlayback();
   }
 
   Future<void> _initPlayer() async {

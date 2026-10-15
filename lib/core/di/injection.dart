@@ -58,6 +58,7 @@ Future<void> configureDependencies() async {
   getIt.registerLazySingleton(() => SignOutUseCase(getIt<AuthRepository>()));
   getIt.registerLazySingleton(() => GetCurrentUserUseCase(getIt<AuthRepository>()));
   getIt.registerLazySingleton(() => UpdateProfileUseCase(getIt<AuthRepository>()));
+  getIt.registerLazySingleton(() => SignInAnonymouslyUseCase(getIt<AuthRepository>()));
 
   getIt.registerLazySingleton(() => CreateRoomUseCase(getIt<RoomRepository>()));
   getIt.registerLazySingleton(() => JoinRoomUseCase(getIt<RoomRepository>()));
@@ -67,6 +68,8 @@ Future<void> configureDependencies() async {
 
   getIt.registerLazySingleton(() => PickVideoUseCase(getIt<VideoRepository>()));
   getIt.registerLazySingleton(() => VerifyVideoHashUseCase(getIt<VideoRepository>()));
+  getIt.registerLazySingleton(() => ExtractVideoMetadataUseCase(getIt<VideoRepository>()));
+  getIt.registerLazySingleton(() => ComputeVideoHashUseCase(getIt<VideoRepository>()));
 
   getIt.registerLazySingleton(() => SendPlaybackCommandUseCase(getIt<SyncRepository>()));
   getIt.registerLazySingleton(() => SubscribeToPlaybackUseCase(getIt<SyncRepository>()));
