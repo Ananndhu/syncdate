@@ -3,8 +3,9 @@ import 'dart:convert';
 import 'package:file_picker/file_picker.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:crypto/crypto.dart';
+import 'package:convert/convert.dart';
 
-import '../../domain/entities/index.dart';
+import '../../../domain/entities/index.dart';
 
 abstract class VideoDataSource {
   Future<VideoMetadata> pickVideo();
@@ -68,9 +69,12 @@ class VideoDataSourceImpl implements VideoDataSource {
   @override
   Future<String> computeHash(File file) async {
     final digest = sha256;
-    final bytes = <int>[];
-    await file.openRead().forEach(bytes.addAll);
-    return base64.encode(digest.convert(bytes));
+    final sink = digest.startChunkedConversion();
+    await for (final chunk in file.openRead()) {
+      sink.add(chunk);
+    }
+    sink.close();
+    return base64.encode(sink.digest().bytes);
   }
 
   String _getResolution(Player player) {

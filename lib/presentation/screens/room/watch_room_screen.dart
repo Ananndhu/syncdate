@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -30,6 +31,7 @@ class _WatchRoomScreenState extends ConsumerState<WatchRoomScreen>
   late VideoController _videoController;
   late AnimationController _fadeController;
   late Animation<double> _fadeAnimation;
+  Timer? _heartbeatTimer;
 
   bool _showControls = true;
   bool _showChat = false;
@@ -86,19 +88,43 @@ class _WatchRoomScreenState extends ConsumerState<WatchRoomScreen>
         });
       }
     });
+
+    // Load the video from the room's movie hash
+    await _loadVideo();
+  }
+
+  Future<void> _loadVideo() async {
+    // Try to get the video file from local storage based on movie hash
+    // This would typically involve looking up a local file path
+    // For now, we'll use a placeholder - in a real app you'd fetch from local storage
+    // or a URL based on the movie hash
+    // The video file should be stored locally on the device
+    final videoPath = await _getLocalVideoPath(widget.room.movieHash);
+    if (videoPath != null) {
+      await _player.open(Media(videoPath));
+    }
+  }
+
+  Future<String?> _getLocalVideoPath(String movieHash) async {
+    // This should check local storage for the video file matching the hash
+    // For now returning null - in production you'd implement proper lookup
+    // Could use Hive or shared_preferences to store hash -> file path mapping
+    return null;
   }
 
   void _startHeartbeat() {
-    Future.doWhile(() async {
-      await Future.delayed(const Duration(seconds: 5));
-      if (mounted && _isPlaying) {
+    _heartbeatTimer = Timer.periodic(const Duration(seconds: 5), (timer) {
+      if (!mounted) {
+        timer.cancel();
+        return;
+      }
+      if (_isPlaying) {
         ref.read(heartbeatUseCaseProvider)(
           roomId: widget.room.id,
           position: _position.inMilliseconds,
           status: 'playing',
         );
       }
-      return mounted;
     });
   }
 
@@ -180,6 +206,7 @@ class _WatchRoomScreenState extends ConsumerState<WatchRoomScreen>
   @override
   void dispose() {
     _fadeController.dispose();
+    _heartbeatTimer?.cancel();
     _player.dispose();
     super.dispose();
   }
