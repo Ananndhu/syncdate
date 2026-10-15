@@ -74,6 +74,7 @@ Future<void> configureDependencies() async {
   getIt.registerLazySingleton(() => SendPlaybackCommandUseCase(getIt<SyncRepository>()));
   getIt.registerLazySingleton(() => SubscribeToPlaybackUseCase(getIt<SyncRepository>()));
   getIt.registerLazySingleton(() => HeartbeatUseCase(getIt<SyncRepository>()));
+  getIt.registerLazySingleton(() => GetPlaybackStateUseCase(getIt<SyncRepository>()));
 
   getIt.registerLazySingleton(() => SendMessageUseCase(getIt<ChatRepository>()));
   getIt.registerLazySingleton(() => SubscribeToMessagesUseCase(getIt<ChatRepository>()));
