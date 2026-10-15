@@ -1,8 +1,8 @@
 import 'dart:io';
+import 'dart:convert';
 import 'package:file_picker/file_picker.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:crypto/crypto.dart';
-import 'package:convert/convert.dart';
 
 import '../../domain/entities/index.dart';
 
@@ -68,16 +68,15 @@ class VideoDataSourceImpl implements VideoDataSource {
   @override
   Future<String> computeHash(File file) async {
     final digest = sha256;
-    final sink = digest.startChunkedConversion();
-    await file.openRead().forEach(sink.add);
-    sink.close();
-    return base64.encode(sink.toBytes());
+    final bytes = <int>[];
+    await file.openRead().forEach(bytes.addAll);
+    return base64.encode(digest.convert(bytes));
   }
 
   String _getResolution(Player player) {
     final width = player.state.width;
     final height = player.state.height;
-    if (width > 0 && height > 0) {
+    if (width != null && height != null && width > 0 && height > 0) {
       return '${width}x${height}';
     }
     return 'Unknown';

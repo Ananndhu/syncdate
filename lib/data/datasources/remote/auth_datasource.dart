@@ -103,7 +103,7 @@ class AuthDataSourceImpl implements AuthDataSource {
     return result;
   }
 
-  User _mapToUser(UserAttributes supabaseUser, Map<String, dynamic>? profile) {
+  User _mapToUser(User supabaseUser, Map<String, dynamic>? profile) {
     return User(
       id: supabaseUser.id,
       username: profile?['username'] ?? supabaseUser.email?.split('@').first ?? 'User',

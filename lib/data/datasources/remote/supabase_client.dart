@@ -11,7 +11,7 @@ class SupabaseClientWrapper {
   GoTrueClient get auth => _client.auth;
 
   // Database
-  PostgrestClient get database => _client;
+  PostgrestClient get database => _client.client;
 
   // Realtime
   RealtimeClient get realtime => _client.realtime;
