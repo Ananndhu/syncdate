@@ -102,6 +102,35 @@ class _WatchRoomScreenState extends ConsumerState<WatchRoomScreen>
     });
   }
 
+  void _subscribeToPlayback() {
+    final playbackStream = ref.read(playbackStateProvider(widget.room.id));
+    playbackStream.whenData((state) {
+      if (!mounted) return;
+
+      // Handle incoming playback state from other users
+      // Only react if the update came from another user and is recent
+      final currentUserId = ref.read(authStateProvider).value?.id ?? '';
+      if (state.updatedBy != currentUserId &&
+          DateTime.now().difference(state.lastUpdated).inSeconds < 10) {
+
+        final targetPosition = Duration(milliseconds: state.currentPosition);
+        final positionDiff = (_position - targetPosition).abs().inMilliseconds;
+
+        // Only seek if difference is significant (>500ms)
+        if (positionDiff > 500) {
+          _player.seek(targetPosition);
+        }
+
+        // Handle play/pause state
+        if (state.playingStatus == 'playing' && !_isPlaying) {
+          _player.play();
+        } else if (state.playingStatus == 'paused' && _isPlaying) {
+          _player.pause();
+        }
+      }
+    });
+  }
+
   void _togglePlayPause() {
     if (_isPlaying) {
       _player.pause();
