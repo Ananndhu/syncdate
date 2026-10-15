@@ -5,7 +5,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../widgets/glass_card.dart';
 import '../../widgets/cinematic_button.dart';
-import '../providers/app_providers.dart';
+import '../../../providers/app_providers.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
@@ -112,7 +112,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
   void _navigateToSignup() {
     Navigator.of(context).push(
       PageRouteBuilder(
-        pageBuilder: (_, __, ___) => const SignupScreen(),
+        pageBuilder: (_, __, ___) => SignupScreen(),
         transitionsBuilder: (_, animation, __, child) {
           return FadeTransition(opacity: animation, child: child);
         },

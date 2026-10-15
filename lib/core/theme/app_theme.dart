@@ -307,9 +307,9 @@ class AppTheme {
             return baseTextTheme.labelSmall?.copyWith(
               color: _accentPrimary,
               fontWeight: FontWeight.w600,
-            );
+            ) ?? const TextStyle();
           }
-          return baseTextTheme.labelSmall?.copyWith(color: _textMuted);
+          return baseTextTheme.labelSmall?.copyWith(color: _textMuted) ?? const TextStyle();
         }),
         iconTheme: WidgetStateProperty.resolveWith<IconThemeData>((states) {
           if (states.contains(WidgetState.selected)) {

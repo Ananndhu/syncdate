@@ -10,7 +10,7 @@ import 'package:share_plus/share_plus.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../widgets/glass_card.dart';
 import '../../widgets/cinematic_button.dart';
-import '../providers/app_providers.dart';
+import '../../../providers/app_providers.dart';
 import 'room/watch_room_screen.dart';
 
 class CreateRoomScreen extends ConsumerStatefulWidget {

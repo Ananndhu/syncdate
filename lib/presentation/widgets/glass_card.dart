@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+import '../../core/theme/app_theme.dart';
 
 class GlassCard extends StatelessWidget {
   final Widget child;
@@ -29,7 +32,9 @@ class GlassCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final colors = theme.extension<GlassmorphismColors>()!;
+    final colors = theme.extension<GlassmorphismColors>();
+    final glassWhite = colors?.glassWhite ?? const Color(0x1AFFFFFF);
+    final glassBorder = colors?.glassBorder ?? const Color(0xFF2E2E44);
 
     return Container(
       margin: margin,
@@ -39,7 +44,7 @@ class GlassCard extends StatelessWidget {
           color: borderColor ??
               (isAccent
                   ? theme.colorScheme.primary.withValues(alpha: 0.5)
-                  : colors.glassBorder),
+                  : glassBorder),
           width: 1,
         ),
         gradient: gradient ??
@@ -52,8 +57,8 @@ class GlassCard extends StatelessWidget {
                       theme.colorScheme.primary.withValues(alpha: opacity * 0.3),
                     ]
                   : [
-                      colors.glassWhite,
-                      colors.glassWhite.withValues(alpha: opacity * 0.5),
+                      glassWhite,
+                      glassWhite.withValues(alpha: opacity * 0.5),
                     ],
             ),
         boxShadow: [

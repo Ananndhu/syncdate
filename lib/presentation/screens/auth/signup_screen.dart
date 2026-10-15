@@ -5,7 +5,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../widgets/glass_card.dart';
 import '../../widgets/cinematic_button.dart';
-import '../providers/app_providers.dart';
+import '../../../providers/app_providers.dart';
 
 class SignupScreen extends ConsumerStatefulWidget {
   const SignupScreen({super.key});
